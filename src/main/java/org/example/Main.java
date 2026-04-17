@@ -30,5 +30,55 @@ public class Main {
                 new Book(19, "9780374533557", "Thinking, Fast and Slow"),
                 new Book(20, "9780143110439", "Outliers")
         };
+        while (true){
+            System.out.println("\n===BOOK STORE HOME SCREEN===");
+            System.out.println("1. Show Available Books");
+            System.out.println("2. Show Checked Out Books");
+            System.out.println("3. Exit");
+            System.out.println("Enter your choice: ");
+
+            int option = scan.nextInt();
+
+            if(option==1){
+                System.out.println("\n Available Books: ");
+                for(Book isUse : bookDetails){
+                    if(!isUse.isCheckedOut()){
+                        System.out.println("ID: " + isUse.getId()+ " " +"  ISBN: " + isUse.getIsbn()+
+                                " " +" Title: " + isUse.getTitle());
+                    }
+                }
+                System.out.println("\n Enter Book ID to check out: ");
+                int id = scan.nextInt();
+                scan.nextLine();
+                if(id != 0){
+                    Book selectedBook = null;
+                    for(Book isUse : bookDetails){
+                        if(isUse.getId()== id && !isUse.isCheckedOut()){
+                            selectedBook = isUse;
+                            break;
+                        }
+                    }
+                    if(selectedBook !=null){
+                        System.out.println("Enter your name: ");
+                        String name = scan.nextLine();
+
+                        selectedBook.checkOut(name);
+                        System.out.println("Your Book is checked out successfully! ");
+                    }else {
+                        System.out.println("Your enter book id is invalid.");
+                    }
+                }
+            } else if (option==2) {
+                System.out.println("Checked Out Books: ");
+                for (Book isNotUse : bookDetails){
+                    if(isNotUse.isCheckedOut()){
+                        System.out.println("ID: " + isNotUse.getId() + " " + "ISBN: " + isNotUse.getIsbn() +
+                                " " + "Title: " + isNotUse.getTitle() );
+
+                    }
+
+                }
+            }
+        }
     }
 }
