@@ -1,12 +1,14 @@
 package org.example;
 
 public class Book {
+    //Properties (Variables)
     private int id;
     private String isbn;
     private String title;
     private boolean isCheckedOut;
     private String checkedOutTo;
 
+    //Constructor
     public Book(int id, String isbn, String title) {
         this.id = id;
         this.isbn = isbn;
@@ -15,6 +17,7 @@ public class Book {
         this.checkedOutTo = " ";
     }
 
+    //Getters and Setters
     public int getId() {
         return id;
     }
